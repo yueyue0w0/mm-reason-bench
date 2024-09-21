@@ -1,0 +1,45 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# envs
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# data & outputs
+outputs/
+runs/
+results/*.json
+!results/example.json
+*.log
+wandb/
+
+# large files
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.safetensors
+data/raw/
+data/cache/
+
+# local config
+.env
+configs/local/
