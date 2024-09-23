@@ -1,0 +1,12 @@
+torch>=2.0
+transformers>=4.40
+Pillow
+numpy
+tqdm
+pyyaml
+pandas
+scikit-learn
+matplotlib
+sacrebleu
+nltk
+accelerate
