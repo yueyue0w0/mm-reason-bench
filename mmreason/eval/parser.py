@@ -1,0 +1,58 @@
+"""Answer parsing.
+
+VLM outputs are messy. We need robust regex-based extraction
+for multiple-choice and numeric answers.
+"""
+from __future__ import annotations
+
+import re
+from typing import Optional
+
+
+_LETTER_PATTERNS = [
+    re.compile(r"\b(?:answer|option|choice)\s*(?:is|:)?\s*\(?([A-Z])\)?", re.I),
+    re.compile(r"^\s*\(?([A-Z])\)?[\.\s]"),
+    re.compile(r"\(([A-Z])\)"),
+    re.compile(r"\b([A-Z])\b"),
+]
+
+_NUM_PATTERN = re.compile(r"-?\d+\.?\d*")
+
+
+def parse_letter(text: str, num_options: int = 4) -> Optional[str]:
+    """Extract a letter A-? from raw output."""
+    if not text:
+        return None
+    valid = {chr(65 + i) for i in range(num_options)}
+    for pat in _LETTER_PATTERNS:
+        for m in pat.finditer(text):
+            letter = m.group(1).upper()
+            if letter in valid:
+                return letter
+    return None
+
+
+def parse_number(text: str) -> Optional[float]:
+    """Pull the last2 number out of raw text — common for math questions."""
+    if not text:
+        return None
+    matches = _NUM_PATTERN.findall(text)
+    if not matches:
+        return None
+    try:
+        return float(matches[-1])
+    except ValueError:
+        return None
+
+
+def parse_yes_no(text: str) -> Optional[str]:
+    if not text:
+        return None
+    t = text.strip().lower()
+    # check the first 30 chars — model sometimes leads with the answer
+    head = t[:30]
+    if re.search(r"\byes\b", head) or re.search(r"\btrue\b", head):
+        return "yes"
+    if re.search(r"\bno\b", head) or re.search(r"\bfalse\b", head):
+        return "no"
+    return None
