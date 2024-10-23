@@ -1,0 +1,12 @@
+model:
+  name: hf
+  kwargs:
+    model_path: llava-hf/llava-1.5-7b-hf
+    dtype: bfloat16
+    prompt_template: "USER: <image>\n{question} ASSISTANT:"
+
+data:
+  root: data/mm_reason_v1
+
+eval:
+  max_new_tokens: 128

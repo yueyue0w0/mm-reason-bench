@@ -1,0 +1,10 @@
+model:
+  name: dummy
+  kwargs: {}
+
+data:
+  root: data/mm_reason_v1
+
+eval:
+  max_new_tokens: 256
+  save_every: 50
