@@ -11,9 +11,9 @@ from typing import Optional
 
 _LETTER_PATTERNS = [
     re.compile(r"\b(?:answer|option|choice)\s*(?:is|:)?\s*\(?([A-Z])\)?", re.I),
-    re.compile(r"^\s*\(?([A-Z])\)?[\.\s]"),
+    re.compile(r"^\s*\(?([A-Z])\)?[\.\s)]"),
     re.compile(r"\(([A-Z])\)"),
-    re.compile(r"\b([A-Z])\b"),
+    re.compile(r"(?<![A-Za-z])([A-Z])(?![A-Za-z])"),
 ]
 
 _NUM_PATTERN = re.compile(r"-?\d+\.?\d*")
