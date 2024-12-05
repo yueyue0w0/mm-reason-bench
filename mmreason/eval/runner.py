@@ -6,6 +6,8 @@ import time
 from pathlib import Path
 from typing import Iterable
 
+from tqdm import tqdm
+
 from ..data.types import Sample, Prediction
 from ..models.base import BaseVLM
 from .scoring import score_sample
@@ -39,7 +41,7 @@ def run(
     t0 = time.time()
 
     with preds_path.open("w", encoding="utf-8") as f:
-        for i, s in enumerate(samples):
+        for i, s in enumerate(tqdm(samples, desc="eval", unit="samp")):
             raw = model.generate(s, max_new_tokens=max_new_tokens)
             pred = Prediction(qid=s.qid, raw=raw)
             score_sample(s, pred)
