@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mm-reason-bench"
+version = "0.2.0"
+description = "Lightweight benchmark for multimodal reasoning"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Dean Lung" }]
+dependencies = [
+    "torch>=2.0",
+    "transformers>=4.40",
+    "Pillow",
+    "numpy",
+    "tqdm",
+    "pyyaml",
+    "pandas",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+plot = ["matplotlib"]
+openai = ["openai>=1.0"]
+
+[tool.setuptools.packages.find]
+include = ["mmreason*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
