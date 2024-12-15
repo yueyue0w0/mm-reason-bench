@@ -26,7 +26,7 @@ def test_parse_letter_out_of_range():
     ("approximately 3.14", 3.14),
     ("-5", -5.0),
     ("no number here", None),
-    ("first 1 then 2 then 3", 3.0),  # picks last2
+    ("first 1 then 2 then 3", 3.0),  # picks last
 ])
 def test_parse_number(text, expected):
     assert parse_number(text) == expected

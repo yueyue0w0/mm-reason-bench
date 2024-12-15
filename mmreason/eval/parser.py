@@ -33,7 +33,7 @@ def parse_letter(text: str, num_options: int = 4) -> Optional[str]:
 
 
 def parse_number(text: str) -> Optional[float]:
-    """Pull the last2 number out of raw text — common for math questions."""
+    """Pull the last number out of raw text — common for math questions."""
     if not text:
         return None
     matches = _NUM_PATTERN.findall(text)
