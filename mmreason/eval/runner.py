@@ -11,6 +11,7 @@ from tqdm import tqdm
 from ..data.types import Sample, Prediction
 from ..models.base import BaseVLM
 from .scoring import score_sample
+from .resume import already_done
 
 
 def _summary(preds: list[Prediction], samples: list[Sample]) -> dict:
@@ -31,16 +32,21 @@ def run(
     out_dir: str | Path,
     max_new_tokens: int = 256,
     save_every: int = 50,
+    resume: bool = False,
 ) -> dict:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     preds_path = out_dir / "predictions.jsonl"
 
     samples = list(samples)
+    skip = already_done(preds_path) if resume else set()
+    if skip:
+        samples = [s for s in samples if s.qid not in skip]
     preds: list[Prediction] = []
     t0 = time.time()
 
-    with preds_path.open("w", encoding="utf-8") as f:
+    mode = "a" if resume and preds_path.exists() else "w"
+    with preds_path.open(mode, encoding="utf-8") as f:
         for i, s in enumerate(tqdm(samples, desc="eval", unit="samp")):
             raw = model.generate(s, max_new_tokens=max_new_tokens)
             pred = Prediction(qid=s.qid, raw=raw)
