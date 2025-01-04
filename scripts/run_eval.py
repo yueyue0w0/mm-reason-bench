@@ -22,6 +22,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--out-dir", type=str, default="outputs/run")
     p.add_argument("--limit", type=int, default=None,
                    help="cap the number of samples (for debugging)")
+    p.add_argument("--resume", action="store_true",
+                   help="skip qids already in predictions.jsonl")
     p.add_argument("--list-models", action="store_true")
     return p.parse_args()
 
@@ -49,7 +51,8 @@ def main() -> None:
     log.info("running on %d samples", len(samples))
 
     summary = run_eval(model, samples, out_dir=args.out_dir,
-                       max_new_tokens=cfg.eval.get("max_new_tokens", 256))
+                       max_new_tokens=cfg.eval.get("max_new_tokens", 256),
+                       resume=args.resume)
     log.info("done. overall acc = %.4f", summary["overall_acc"])
     for k, v in summary["per_task"].items():
         log.info("  %-12s %.4f", k, v)
