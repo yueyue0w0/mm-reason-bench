@@ -5,7 +5,7 @@ import math
 from typing import Optional
 
 from ..data.types import Sample, Prediction
-from .parser import parse_letter, parse_number, parse_yes_no
+from .parser import parse_letter, parse_number, parse_yes_no, parse_choice_text
 
 
 def _idx_of_choice(answer: str, choices: list[str]) -> Optional[int]:
@@ -22,6 +22,9 @@ def _idx_of_choice(answer: str, choices: list[str]) -> Optional[int]:
 
 def score_mcq(sample: Sample, pred: Prediction) -> tuple[bool, float]:
     letter = parse_letter(pred.raw, num_options=len(sample.choices or []))
+    if letter is None:
+        # fallback — model wrote the choice text instead of the letter
+        letter = parse_choice_text(pred.raw, sample.choices or [])
     pred.parsed = letter or ""
     gold_idx = _idx_of_choice(sample.answer, sample.choices or [])
     if letter is None or gold_idx is None:
