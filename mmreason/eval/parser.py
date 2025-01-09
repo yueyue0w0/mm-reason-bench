@@ -56,3 +56,18 @@ def parse_yes_no(text: str) -> Optional[str]:
     if re.search(r"\bno\b", head) or re.search(r"\bfalse\b", head):
         return "no"
     return None
+
+
+def parse_choice_text(text: str, choices: list[str]) -> Optional[str]:
+    """If model echoes the choice text, find which one."""
+    if not text or not choices:
+        return None
+    t = text.strip().lower()
+    best = None
+    best_len = 0
+    for i, c in enumerate(choices):
+        cl = c.strip().lower()
+        if cl and cl in t and len(cl) > best_len:
+            best = chr(65 + i)
+            best_len = len(cl)
+    return best
