@@ -1,0 +1,12 @@
+model:
+  name: hf
+  kwargs:
+    model_path: OpenGVLab/InternVL2-8B
+    dtype: bfloat16
+    trust_remote_code: true
+
+data:
+  root: data/mm_reason_v1
+
+eval:
+  max_new_tokens: 128

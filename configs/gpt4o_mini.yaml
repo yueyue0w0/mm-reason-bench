@@ -1,0 +1,12 @@
+model:
+  name: openai
+  kwargs:
+    model: gpt-4o-mini
+    temperature: 0.0
+    max_image_side: 768
+
+data:
+  root: data/mm_reason_v1
+
+eval:
+  max_new_tokens: 256

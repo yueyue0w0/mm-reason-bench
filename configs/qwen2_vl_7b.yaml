@@ -1,0 +1,12 @@
+model:
+  name: hf
+  kwargs:
+    model_path: Qwen/Qwen2-VL-7B-Instruct
+    dtype: bfloat16
+    prompt_template: "<|im_start|>user\n<image>\n{question}<|im_end|>\n<|im_start|>assistant\n"
+
+data:
+  root: data/mm_reason_v1
+
+eval:
+  max_new_tokens: 128
