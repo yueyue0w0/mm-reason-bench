@@ -27,3 +27,5 @@ pytest -q
 Open a PR against `main`. Keep commits focused — one logical change per commit makes review easier.
 
 If you're adding a model adapter, please include at least a smoke test in `tests/` (you can mark it `@pytest.mark.needs_torch` if it requires GPUs).
+
+PRs welcome. Be kind in review.
