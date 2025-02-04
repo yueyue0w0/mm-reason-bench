@@ -4,6 +4,7 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C)
 ![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green)
 ![Status](https://img.shields.io/badge/status-active-brightgreen)
+![Tests](https://github.com/yueyue0w0/mm-reason-bench/actions/workflows/tests.yml/badge.svg)
 
 A lightweight evaluation harness for testing multimodal LLMs on **structured reasoning** tasks — spatial relations, counting, comparison, ordering, causal, and visual math.
 
