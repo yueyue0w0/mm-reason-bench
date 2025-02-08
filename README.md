@@ -178,7 +178,7 @@ Counting is consistently the hardest — most open VLMs over-count by 1-2 in clu
 - [x] Core scoring + runner
 - [x] HF + OpenAI-compatible backends
 - [x] Aggregator and bar-plot script
-- [ ] Re-score mode (no inference needed)
+- [x] Re-score mode (no inference needed)
 - [ ] Adversarial / counterfactual subset
 - [ ] Per-sample confidence calibration
 - [ ] Multi-image (≥3) sample support across all backends
