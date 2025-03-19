@@ -32,8 +32,8 @@ def make_grid(images: Sequence[Image.Image], cols: int = 2,
     if not images:
         raise ValueError("no images")
     # uniform cell size = max width/height
-    cw = max(img.width for img in images)
-    ch = max(img.height for img in images)
+    cw = max(img.width for img in images) if images else 0
+    ch = max(img.height for img in images) if images else 0
     rows = (len(images) + cols - 1) // cols
     W = cols * cw + (cols + 1) * pad
     H = rows * ch + (rows + 1) * pad
