@@ -8,7 +8,7 @@ from ..data.types import Sample, Prediction
 from .parser import parse_letter, parse_number, parse_yes_no, parse_choice_text
 
 
-def _idx_of_choice(answer: str, choices: list[str]) -> Optional[int]:
+def _index_of_choice(answer: str, choices: list[str]) -> Optional[int]:
     """Find which choice index the answer string corresponds to."""
     if len(answer) == 1 and answer.isalpha():
         idx = ord(answer.upper()) - 65
@@ -26,7 +26,7 @@ def score_mcq(sample: Sample, pred: Prediction) -> tuple[bool, float]:
         # fallback — model wrote the choice text instead of the letter
         letter = parse_choice_text(pred.raw, sample.choices or [])
     pred.parsed = letter or ""
-    gold_idx = _idx_of_choice(sample.answer, sample.choices or [])
+    gold_idx = _index_of_choice(sample.answer, sample.choices or [])
     if letter is None or gold_idx is None:
         return False, 0.0
     pred_idx = ord(letter) - 65
