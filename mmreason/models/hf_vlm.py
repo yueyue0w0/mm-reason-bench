@@ -59,9 +59,10 @@ class HFVLM(BaseVLM):
         images = _open_images(sample.images) if sample.images else None
         prompt = self._format_prompt(sample)
 
-        inputs = self.processor(
-            text=prompt, images=images, return_tensors="pt"
-        ).to(self.model.device)
+        kw = {"text": prompt, "return_tensors": "pt"}
+        if images is not None:
+            kw["images"] = images
+        inputs = self.processor(**kw).to(self.model.device)
 
         out = self.model.generate(
             **inputs,
