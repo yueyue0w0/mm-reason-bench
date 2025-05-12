@@ -55,3 +55,9 @@ python scripts/plot_results.py --csv results/leaderboard.csv
 ```
 
 That's pretty much it.
+
+## 5. Macro vs micro accuracy
+
+Use  if your task types are
+imbalanced — it averages per-task accuracies rather than per-sample,
+so a long counting tail does not drown out smaller types.
