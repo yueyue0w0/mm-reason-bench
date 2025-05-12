@@ -61,3 +61,10 @@ That's pretty much it.
 Use  if your task types are
 imbalanced — it averages per-task accuracies rather than per-sample,
 so a long counting tail does not drown out smaller types.
+
+
+## 5. Macro vs micro accuracy
+
+Use `mmreason.eval.metrics.macro_accuracy` if your task types are
+imbalanced — it averages per-task accuracies rather than per-sample,
+so a long counting tail does not drown out smaller types.
