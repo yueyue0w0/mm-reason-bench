@@ -34,3 +34,4 @@ def list_models() -> list[str]:
 from . import dummy_model  # noqa: E402,F401
 from . import hf_vlm  # noqa: E402,F401
 from . import openai_vlm  # noqa: E402,F401
+from . import ollama_vlm  # noqa: E402,F401
