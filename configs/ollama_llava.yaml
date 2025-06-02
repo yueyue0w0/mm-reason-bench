@@ -1,0 +1,11 @@
+model:
+  name: ollama
+  kwargs:
+    model: llava:7b
+    host: http://localhost:11434
+
+data:
+  root: data/mm_reason_v1
+
+eval:
+  max_new_tokens: 128
