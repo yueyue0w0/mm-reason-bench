@@ -173,6 +173,17 @@ For free-form numeric answers, omit `choices` and put the integer/float as a str
 
 Counting is consistently the hardest — most open VLMs over-count by 1-2 in cluttered scenes.
 
+
+
+## Supported Backends
+
+| Backend | Class | Notes |
+|---------|-------|-------|
+| `dummy` | `DummyModel` | Picks A. Pipeline smoke test. |
+| `hf` | `HFVLM` | HuggingFace `AutoProcessor` + `AutoModelForVision2Seq` |
+| `openai` | `OpenAIChatVLM` | Any OpenAI-compatible endpoint (OpenAI, vLLM, Together, …) |
+| `ollama` | `OllamaVLM` | Local Ollama daemon — no extra Python deps |
+
 ## Roadmap
 
 - [x] Core scoring + runner
