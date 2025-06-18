@@ -39,6 +39,17 @@ def parse_number(text: str) -> Optional[float]:
     matches = _NUM_PATTERN.findall(text)
     if not matches:
         return None
+    # prefer numbers near "answer" / "total" if the keyword is present
+    for kw in ("answer is", "total is", "total of", "are", "there is", "there are"):
+        idx = text.lower().find(kw)
+        if idx >= 0:
+            tail = text[idx + len(kw):]
+            tail_matches = _NUM_PATTERN.findall(tail)
+            if tail_matches:
+                try:
+                    return float(tail_matches[0])
+                except ValueError:
+                    pass
     try:
         return float(matches[-1])
     except ValueError:
