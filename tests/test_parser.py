@@ -36,3 +36,10 @@ def test_parse_yesno():
     assert parse_yes_no("Yes, the cat is there.") == "yes"
     assert parse_yes_no("No, it isn't.") == "no"
     assert parse_yes_no("Maybe, idk") is None
+
+
+def test_parse_number_keyword_preferred():
+    from mmreason.eval.parser import parse_number
+    # without preference would return 1973
+    text = "I see 4 cats and 3 dogs. The answer is 7. (counted in 1973)"
+    assert parse_number(text) == 7.0
