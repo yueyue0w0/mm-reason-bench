@@ -1,0 +1,16 @@
+# Run a vLLM-served Qwen2-VL via the OpenAI-compatible endpoint.
+# Start vllm with: python -m vllm.entrypoints.openai.api_server \
+#   --model Qwen/Qwen2-VL-7B-Instruct --port 8000 --max-model-len 8192
+model:
+  name: openai
+  kwargs:
+    model: Qwen/Qwen2-VL-7B-Instruct
+    base_url: http://localhost:8000/v1
+    api_key_env: VLLM_API_KEY
+    temperature: 0.0
+
+data:
+  root: data/mm_reason_v1
+
+eval:
+  max_new_tokens: 256
