@@ -44,3 +44,23 @@ def make_grid(images: Sequence[Image.Image], cols: int = 2,
         y = pad + r * (ch + pad) + (ch - img.height) // 2
         canvas.paste(img, (x, y))
     return canvas
+
+
+
+def pad_to_aspect(img: 'Image.Image', aspect: float = 1.0,
+                  bg=(255, 255, 255)) -> 'Image.Image':
+    """Letterbox to a target aspect ratio (W/H)."""
+    w, h = img.size
+    cur = w / max(h, 1)
+    if abs(cur - aspect) < 1e-3:
+        return img
+    if cur > aspect:
+        # too wide — pad height
+        new_h = int(round(w / aspect))
+        canvas = Image.new('RGB', (w, new_h), bg)
+        canvas.paste(img, (0, (new_h - h) // 2))
+    else:
+        new_w = int(round(h * aspect))
+        canvas = Image.new('RGB', (new_w, h), bg)
+        canvas.paste(img, ((new_w - w) // 2, 0))
+    return canvas
