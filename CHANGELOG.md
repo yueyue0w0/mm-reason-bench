@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.3.1] - 2025-07
+### Added
+- Ollama backend (`ollama`) — local Ollama daemon, no extra deps
+- vLLM-served Qwen2-VL config preset
+- `pad_to_aspect` letterbox helper
+
+### Fixed
+- Number parser prefers number near "answer is" / "there are"
+- HF backend: only pass `images` kwarg when present (text-only fallback)
+
+
 ## [0.3.0] - 2025-04
 ### Added
 - Adversarial perturbations (`shuffle_choices`, `naive_negate`)
