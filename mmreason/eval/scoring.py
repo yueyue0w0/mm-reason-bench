@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import math
-from typing import Optional, Tuple
+from typing import Optional
 
 from ..data.types import Sample, Prediction
 from .parser import parse_letter, parse_number, parse_yes_no, parse_choice_text
