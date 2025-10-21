@@ -23,6 +23,9 @@ def parse_letter(text: str, num_options: int = 4) -> Optional[str]:
     """Extract a letter A-? from raw output."""
     if not text:
         return None
+    # normalize fancy quotes
+    text = text.replace("“", '"').replace("”", '"')\
+                .replace("‘", "'").replace("’", "'")
     valid = {chr(65 + i) for i in range(num_options)}
     for pat in _LETTER_PATTERNS:
         for m in pat.finditer(text):
