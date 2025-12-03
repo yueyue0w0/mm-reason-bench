@@ -184,6 +184,24 @@ Counting is consistently the hardest — most open VLMs over-count by 1-2 in clu
 | `openai` | `OpenAIChatVLM` | Any OpenAI-compatible endpoint (OpenAI, vLLM, Together, …) |
 | `ollama` | `OllamaVLM` | Local Ollama daemon — no extra Python deps |
 
+
+
+## Prompt Ablations
+
+We provide a small prompt-sweep harness so you can compare prompt
+formulations cleanly:
+
+```bash
+python scripts/compare_prompts.py \
+    --config configs/qwen2_vl_7b.yaml \
+    --data-root data/mm_reason_v1 \
+    --out-dir outputs/sweep
+```
+
+The default sweep (`mmreason.prompt_experiments.DEFAULT_SWEEP`) compares:
+direct (letter only), CoT (think then answer), and terse (telegraph).
+Add your own `PromptVariant` to the sweep without touching the runner.
+
 ## Roadmap
 
 - [x] Core scoring + runner
