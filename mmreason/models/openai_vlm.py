@@ -44,7 +44,8 @@ class OpenAIChatVLM(BaseVLM):
             from openai import OpenAI
         except ImportError as e:
             raise ImportError(
-                "install `openai` to use the openai backend") from e
+                "install the openai package to use the openai backend\n"
+                "  pip install openai") from e
 
         self._model = model
         self._client = OpenAI(
