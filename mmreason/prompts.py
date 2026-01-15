@@ -32,6 +32,10 @@ _BASE = {
         "Solve the visual math problem. Show the final number after 'Answer:'.\n"
         "Question: {question}"
     ),
+    "temporal": (
+        "The frames are shown in order. Reason about temporal relationships.\n"
+        "Question: {question}"
+    ),
 }
 
 
