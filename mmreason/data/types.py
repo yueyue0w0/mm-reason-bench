@@ -16,6 +16,7 @@ TaskType = Literal[
     "ordering",
     "causal",
     "math",
+    "temporal",   # NEW: temporal ordering / before-after over multi-frame
 ]
 
 
