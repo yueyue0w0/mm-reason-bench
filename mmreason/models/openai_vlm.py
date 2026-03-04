@@ -71,6 +71,7 @@ class OpenAIChatVLM(BaseVLM):
     def generate(self, sample: Sample, max_new_tokens: int = 256) -> str:
         msgs = self._build_messages(sample)
         last_err: Exception | None = None
+        # honor 429 retry-after if surfaced
         for attempt in range(self.max_retries):
             try:
                 resp = self._client.chat.completions.create(
