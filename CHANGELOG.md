@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-03
+### Added
+- `temporal` task type for multi-frame reasoning
+- Majority-vote ensemble over multiple runs
+- Prompt-sweep harness (`mmreason.prompt_experiments`) and CLI
+
+### Fixed
+- Unicode smart-quote handling in letter parser
+
+
 ## [0.3.1] - 2025-07
 ### Added
 - Ollama backend (`ollama`) — local Ollama daemon, no extra deps
