@@ -208,8 +208,8 @@ Add your own `PromptVariant` to the sweep without touching the runner.
 - [x] HF + OpenAI-compatible backends
 - [x] Aggregator and bar-plot script
 - [x] Re-score mode (no inference needed)
-- [ ] Adversarial / counterfactual subset
-- [ ] Per-sample confidence calibration
+- [x] Adversarial / counterfactual subset
+- [x] Per-sample confidence calibration (lightweight)
 - [ ] Multi-image (≥3) sample support across all backends
 
 ## Citation
